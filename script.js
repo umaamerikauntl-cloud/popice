@@ -147,6 +147,7 @@
       c.style.transform = `perspective(1100px) translateZ(${-a * 140}px) rotateY(${rot}deg) scale(${1 - a * 0.06})`;
       c.style.opacity = String(Math.max(0.3, 1 - a * 0.28));
       c.style.zIndex = String(100 - Math.round(a * 10));
+      c.style.filter = a > 0.5 ? `blur(${Math.min(3, (a - 0.5) * 2).toFixed(1)}px) saturate(${(1 - a * 0.15).toFixed(2)})` : 'none';
     });
     active = best;
     cards.forEach((c, i) => {
@@ -181,6 +182,44 @@
     e.preventDefault();
     goTo(shown().indexOf(c));
   });
+  // Tilt the front cup toward the pointer
+  grid.addEventListener('pointermove', e => {
+    const c = e.target.closest('.card.is-active');
+    if (!c || reduceMotion.matches) return;
+    const r = c.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    $('.well svg', c).style.transform = `perspective(500px) rotateY(${x * 30}deg) rotateX(${-y * 20}deg)`;
+  });
+  grid.addEventListener('pointerleave', () => { $$('.well svg', grid).forEach(svg => { svg.style.transform = ''; }); });
+
+  // Autoplay: moves every 3.5 s; pauses on hover, touch or focus, and when off screen
+  const playBtn = $('#playBtn');
+  const slider = $('.slider');
+  let userPaused = reduceMotion.matches, hovering = false, onScreen = false, timer = 0;
+  const paintPlay = () => {
+    playBtn.classList.toggle('paused', userPaused);
+    playBtn.setAttribute('aria-pressed', userPaused);
+    playBtn.setAttribute('aria-label', t(userPaused ? 'js.play' : 'js.pause'));
+  };
+  const schedule = () => {
+    clearInterval(timer);
+    if (userPaused || hovering || !onScreen || document.hidden) return;
+    timer = setInterval(() => goTo(active + 1 >= shown().length ? 0 : active + 1), 3500);
+  };
+  playBtn.addEventListener('click', () => { userPaused = !userPaused; paintPlay(); schedule(); });
+  slider.addEventListener('pointerenter', () => { hovering = true; schedule(); });
+  slider.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+  slider.addEventListener('focusin', () => { hovering = true; schedule(); });
+  slider.addEventListener('focusout', () => { hovering = false; schedule(); });
+  grid.addEventListener('touchstart', () => {
+    hovering = true; schedule();
+    setTimeout(() => { hovering = false; schedule(); }, 6000);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', schedule);
+  const sliderIO = new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; schedule(); }, { threshold: 0.3 });
+  sliderIO.observe(slider);
+
   const sliderRO = new ResizeObserver(() => { goTo(active, false); tilt(); });
   sliderRO.observe(grid);
 
@@ -292,6 +331,7 @@
     $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     renderCards();
+    paintPlay();
     renderPick();
     renderCart();
     paintThemeBtn();
