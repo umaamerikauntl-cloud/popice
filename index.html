@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pop Ice Shop</title>
-<meta name="claude:search" content="A one-page website for a pop ice shop in Timor-Leste, with a menu of flavours, the shop's story, reasons to buy, and an order form that prepares a WhatsApp message. Bright pink and mango colours with drawn cups of blended ice drinks, a light and night mode switch, a Tetun, Bahasa Indonesia and English language switch, and a map of the shop location. Also a landing page, drink shop menu, or small business site.">
+<meta name="claude:search" content="A one-page website for a pop ice shop in Timor-Leste, with a menu of flavours, the shop's story, reasons to buy, and an order form that prepares a WhatsApp message. Bright pink and mango colours with drawn cups of blended ice drinks, a 3D sliding carousel of flavours, a light and night mode switch, a Tetun, Bahasa Indonesia and English language switch, and a map of the shop location. Also a landing page, drink shop menu, or small business site.">
 <meta name="description" content="Pop Ice Shop sells blended pop ice drinks in Timor-Leste. See the flavours and order on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,7 +131,12 @@
       <button class="chip" role="tab" aria-selected="false" data-f="creamy" data-i18n="f.creamy">Creamy</button>
       <button class="chip" role="tab" aria-selected="false" data-f="choc" data-i18n="f.choc">Chocolate and coffee</button>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="slider">
+      <button class="arrow prev" id="prev" type="button" aria-label="Previous flavour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="track" id="grid" tabindex="0" aria-roledescription="carousel" aria-label="Pop ice flavours"></div>
+      <button class="arrow next" id="next" type="button" aria-label="Next flavour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="dots" id="dots"></div>
     <p class="note" data-i18n="fl.note">Sample menu and prices. Edit the list at the top of script.js.</p>
   </div>
 </section>

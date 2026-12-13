@@ -119,12 +119,87 @@
       </div>
     </article>`;
   };
-  const renderCards = () => { grid.innerHTML = FLAVOURS.map(card).join(''); };
+  // ---- 3D slider ----
+  const dotsEl = $('#dots');
+  const prevBtn = $('#prev');
+  const nextBtn = $('#next');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let active = 0;
+  const shown = () => $$('.card:not([hidden])', grid);
+
+  const goTo = (i, smooth = true) => {
+    const cards = shown();
+    if (!cards.length) return;
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    const c = cards[i];
+    grid.scrollTo({ left: c.offsetLeft - (grid.clientWidth - c.offsetWidth) / 2, behavior: smooth && !reduceMotion.matches ? 'smooth' : 'auto' });
+  };
+
+  const tilt = () => {
+    const cards = shown();
+    const mid = grid.scrollLeft + grid.clientWidth / 2;
+    let best = 0, bestD = Infinity;
+    cards.forEach((c, i) => {
+      const d = (c.offsetLeft + c.offsetWidth / 2 - mid) / (c.offsetWidth || 1); // distance in card widths
+      const a = Math.min(Math.abs(d), 3);
+      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+      const rot = Math.max(-50, Math.min(50, -d * 38));
+      c.style.transform = `perspective(1100px) translateZ(${-a * 140}px) rotateY(${rot}deg) scale(${1 - a * 0.06})`;
+      c.style.opacity = String(Math.max(0.3, 1 - a * 0.28));
+      c.style.zIndex = String(100 - Math.round(a * 10));
+    });
+    active = best;
+    cards.forEach((c, i) => {
+      c.classList.toggle('is-active', i === best);
+      c.classList.toggle('is-side', i !== best);
+    });
+    $$('button', dotsEl).forEach((b, i) => b.setAttribute('aria-current', i === best));
+    prevBtn.disabled = best === 0;
+    nextBtn.disabled = best === cards.length - 1;
+  };
+  let ticking = false;
+  grid.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { tilt(); ticking = false; });
+  }, { passive: true });
+
+  const renderDots = () => {
+    dotsEl.innerHTML = shown().map((c, i) => `<button type="button" data-i="${i}" aria-label="${esc(t('js.goto').replace('{name}', $('h3', c).textContent))}"></button>`).join('');
+  };
+  dotsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) goTo(Number(b.dataset.i)); });
+  prevBtn.addEventListener('click', () => goTo(active - 1));
+  nextBtn.addEventListener('click', () => goTo(active + 1));
+  grid.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+  });
+  // A tap on a side card brings it to the front
+  grid.addEventListener('click', e => {
+    const c = e.target.closest('.card.is-side');
+    if (!c) return;
+    e.preventDefault();
+    goTo(shown().indexOf(c));
+  });
+  const sliderRO = new ResizeObserver(() => { goTo(active, false); tilt(); });
+  sliderRO.observe(grid);
+
+  const refreshSlider = (i = active) => {
+    renderDots();
+    prevBtn.setAttribute('aria-label', t('js.prev'));
+    nextBtn.setAttribute('aria-label', t('js.next'));
+    tilt();
+    goTo(i, false);
+    tilt();
+  };
+
+  const renderCards = () => { grid.innerHTML = FLAVOURS.map(card).join(''); refreshSlider(); };
 
   $$('.chip').forEach(chip => chip.addEventListener('click', () => {
     $$('.chip').forEach(c => c.setAttribute('aria-selected', c === chip));
     filter = chip.dataset.f;
     $$('.card', grid).forEach(c => { c.hidden = filter !== 'all' && c.dataset.type !== filter; });
+    refreshSlider(0);
   }));
 
   // ---- 6. Order builder ----
