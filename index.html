@@ -186,8 +186,13 @@
 
     <form class="order" id="orderForm" novalidate>
       <h3 data-i18n="order.title">Your order</h3>
+      <label for="pick" data-i18n="f.pick">Flavour</label>
+      <div class="pick-row">
+        <select id="pick" name="pick"></select>
+        <button class="btn btn-main" type="button" id="pickAdd" data-i18n="f.pickAdd">Add</button>
+      </div>
       <ul class="cart" id="cart"></ul>
-      <p class="cart-empty" id="cartEmpty" data-i18n="cart.empty">No flavours yet. Tap + on any flavour above to put several flavours in one order.</p>
+      <p class="cart-empty" id="cartEmpty" data-i18n="cart.empty">No flavours yet. Choose a flavour above and tap Add.</p>
       <p class="total" id="total"></p>
 
       <label for="name" data-i18n="f.name">Name</label>

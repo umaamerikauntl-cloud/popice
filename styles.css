@@ -142,13 +142,9 @@ section{padding:clamp(56px,8vw,96px) 0}
 .card-body p{color:var(--muted);font-size:15px;flex:1}
 .card-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px}
 .price{font:600 22px Fredoka,sans-serif}
-.buy{display:flex;align-items:center;gap:8px}
 .add{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:#1a9e4b;color:#fff;font:800 15px Nunito,sans-serif;text-decoration:none;transition:background .2s}
 .add:hover{background:#12803b}
 .add svg{width:22px;height:22px}
-.plus{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 20px/1 Nunito,sans-serif;cursor:pointer}
-.plus:hover{border-color:var(--pink);color:var(--pink)}
-.plus.done{background:var(--plum);border-color:var(--plum);color:#fff}
 
 /* 5. Why */
 .why h2{max-width:20ch}
@@ -175,7 +171,10 @@ dd{margin:0;overflow-wrap:anywhere}
 .order > .btn{margin-top:16px}
 .err{color:var(--pink);font-size:14px;font-weight:700;margin:2px 0 0}
 .err::before{content:"! "}
-.cart{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pick-row{display:flex;gap:8px}
+.pick-row select{flex:1}
+.pick-row .btn{flex:none}
+.cart{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
 .cart li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--alt)}
 .cart .name{flex:1;font-weight:700}
 .cart select{width:auto;min-height:36px;padding:2px 8px;font-size:14px;border-radius:10px}

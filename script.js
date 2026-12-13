@@ -111,13 +111,10 @@
         <p>${esc(text)}</p>
         <div class="card-foot">
           <span class="price">${money(PRICES.Regular)}</span>
-          <span class="buy">
-            <button class="plus" type="button" data-id="${f.id}" aria-label="${esc(t('js.addBox').replace('{name}', name))}" title="${esc(t('js.addBox').replace('{name}', name))}">+</button>
             <a class="add" href="${waUrl(t('js.cardMsg').replace('{item}', itemLine(f, 'Regular', 1)))}" target="_blank" rel="noopener" aria-label="${esc(t('js.orderWa').replace('{name}', name))}">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path class="wa-bubble" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z"/><path class="wa-phone" d="M11.6 9.4c.3-.3.8-.3 1 .1l1.5 2.6c.2.4.1.8-.2 1.1l-.9.8c.8 1.8 2.3 3.3 4.1 4.1l.8-.9c.3-.3.8-.4 1.1-.2l2.6 1.5c.4.2.4.7.1 1l-1 1.2c-.5.6-1.3.8-2 .6-4-1.2-7.1-4.3-8.3-8.3-.2-.7 0-1.5.6-2z"/></svg>
               ${esc(t('js.order'))}
             </a>
-          </span>
         </div>
       </div>
     </article>`;
@@ -156,15 +153,18 @@
     $('#ready').hidden = true;
   };
 
-  grid.addEventListener('click', e => {
-    const btn = e.target.closest('.plus');
-    if (!btn) return;
-    const found = cart.find(it => it.id === btn.dataset.id && it.size === 'Regular');
-    if (found) found.qty++; else cart.push({ id: btn.dataset.id, size: 'Regular', qty: 1 });
+  // Pick a flavour inside the order box
+  const pick = $('#pick');
+  const renderPick = () => {
+    const keep = pick.value;
+    pick.innerHTML = FLAVOURS.map(f => `<option value="${f.id}">${esc(flavourText(f).name)} (${money(PRICES.Regular)})</option>`).join('');
+    if (keep) pick.value = keep;
+  };
+  $('#pickAdd').addEventListener('click', () => {
+    const id = pick.value;
+    const found = cart.find(it => it.id === id && it.size === 'Regular');
+    if (found) found.qty++; else cart.push({ id, size: 'Regular', qty: 1 });
     renderCart();
-    btn.textContent = '✓';
-    btn.classList.add('done');
-    setTimeout(() => { btn.textContent = '+'; btn.classList.remove('done'); }, 1200);
   });
 
   cartEl.addEventListener('click', e => {
@@ -217,6 +217,7 @@
     $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     renderCards();
+    renderPick();
     renderCart();
     paintThemeBtn();
     setMenu(nav.classList.contains('open'));
