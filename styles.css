@@ -59,9 +59,13 @@ section{padding:clamp(56px,8vw,96px) 0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .nav a.active,:root:not([data-theme=light]) .nav a:not(.btn):hover{color:var(--mango)}}
 .nav-cta{margin-left:8px}
 .tools{display:flex;align-items:center;gap:8px;margin-left:12px}
-.theme-btn{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--alt);color:var(--ink);cursor:pointer;transition:background .2s}
-.theme-btn:hover{background:var(--mango);color:var(--plum)}
-.theme-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 12px;border:2px solid var(--mango);border-radius:999px;background:var(--mango);color:var(--plum);font:800 15px Nunito,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.theme-btn:hover{background:var(--plum);border-color:var(--plum);color:#fff}
+.theme-btn.is-dark{background:var(--plum);border-color:var(--mango);color:var(--mango)}
+.theme-btn.is-dark:hover{background:var(--mango);color:var(--plum)}
+.theme-btn svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .moon{fill:currentColor}
+@media (max-width:420px){.theme-txt{display:none}.theme-btn{width:48px;padding:0;justify-content:center}}
 .theme-btn .sun-ic,.theme-btn.is-dark .moon{display:none}
 .theme-btn.is-dark .sun-ic{display:block}
 .menu-btn{display:none;width:48px;height:48px;border:0;border-radius:12px;background:var(--alt);cursor:pointer;padding:12px;flex-direction:column;justify-content:space-between}
@@ -69,7 +73,7 @@ section{padding:clamp(56px,8vw,96px) 0}
 .menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(9.5px) rotate(45deg)}
 .menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
 .menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-9.5px) rotate(-45deg)}
-@media (max-width:820px){
+@media (max-width:960px){
   .menu-btn{display:flex}
   .nav{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;padding:12px 16px 20px;background:var(--bg);box-shadow:0 12px 20px light-dark(rgba(42,15,43,.12),rgba(0,0,0,.5));display:none}
   .nav.open{display:flex}

@@ -39,6 +39,7 @@
     const label = dark ? 'Switch to light mode' : 'Switch to night mode';
     themeBtn.setAttribute('aria-label', label);
     themeBtn.title = label;
+    $('#themeTxt').textContent = dark ? 'Light' : 'Night';
   };
   themeBtn.addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';
