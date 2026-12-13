@@ -1,7 +1,7 @@
 // Pop Ice Shop. Vanilla JavaScript, no libraries.
 {
   // ---- Edit these to match the shop ----
-  const WHATSAPP = '67077000000'; // country code + number, digits only
+  const WHATSAPP = '67078125343'; // country code + number, digits only
   const PRICES = { Regular: 1.00, Large: 1.50 };
 
   // a = bottom colour, b = top colour, c = drizzle colour, well = card background

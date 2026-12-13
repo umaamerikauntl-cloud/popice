@@ -17,4 +17,4 @@ Open `index.html` in a browser.
 - Menu, prices and WhatsApp number: the top of `script.js`
 - Story, address, hours and email: `index.html`
 
-The story, menu, prices and contact details are sample content.
+The story, menu, prices, address and email are sample content. The WhatsApp number is +670 78125343.
