@@ -140,11 +140,15 @@ section{padding:clamp(56px,8vw,96px) 0}
 .card-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
 .card-body h3{margin-bottom:4px}
 .card-body p{color:var(--muted);font-size:15px;flex:1}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px}
 .price{font:600 22px Fredoka,sans-serif}
-.add{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--pink);color:#fff;font:800 15px Nunito,sans-serif;cursor:pointer}
-.add:hover{background:var(--pink-dk)}
-.add.done{background:var(--plum)}
+.buy{display:flex;align-items:center;gap:8px}
+.add{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:#1a9e4b;color:#fff;font:800 15px Nunito,sans-serif;text-decoration:none;transition:background .2s}
+.add:hover{background:#12803b}
+.add svg{width:22px;height:22px}
+.plus{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 20px/1 Nunito,sans-serif;cursor:pointer}
+.plus:hover{border-color:var(--pink);color:var(--pink)}
+.plus.done{background:var(--plum);border-color:var(--plum);color:#fff}
 
 /* 5. Why */
 .why h2{max-width:20ch}

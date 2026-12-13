@@ -91,6 +91,12 @@
   $$('main section[id]').forEach(s => spy.observe(s));
 
   // ---- 4. Flavour cards and filters ----
+  const waUrl = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  // One order line with the flavour's description, used by the card buttons and the order box
+  const itemLine = (f, size, qty) => {
+    const { name, text } = flavourText(f);
+    return `${qty} x ${name} (${t('js.' + size)}) ${money(PRICES[size] * qty)}\n   ${text}`;
+  };
   let filter = 'all';
   const card = f => {
     const { name, text } = flavourText(f);
@@ -105,7 +111,13 @@
         <p>${esc(text)}</p>
         <div class="card-foot">
           <span class="price">${money(PRICES.Regular)}</span>
-          <button class="add" type="button" data-id="${f.id}" aria-label="${esc(t('js.add') + ': ' + name)}">${esc(t('js.add'))}</button>
+          <span class="buy">
+            <button class="plus" type="button" data-id="${f.id}" aria-label="${esc(t('js.addBox').replace('{name}', name))}" title="${esc(t('js.addBox').replace('{name}', name))}">+</button>
+            <a class="add" href="${waUrl(t('js.cardMsg').replace('{item}', itemLine(f, 'Regular', 1)))}" target="_blank" rel="noopener" aria-label="${esc(t('js.orderWa').replace('{name}', name))}">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path class="wa-bubble" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z"/><path class="wa-phone" d="M11.6 9.4c.3-.3.8-.3 1 .1l1.5 2.6c.2.4.1.8-.2 1.1l-.9.8c.8 1.8 2.3 3.3 4.1 4.1l.8-.9c.3-.3.8-.4 1.1-.2l2.6 1.5c.4.2.4.7.1 1l-1 1.2c-.5.6-1.3.8-2 .6-4-1.2-7.1-4.3-8.3-8.3-.2-.7 0-1.5.6-2z"/></svg>
+              ${esc(t('js.order'))}
+            </a>
+          </span>
         </div>
       </div>
     </article>`;
@@ -145,14 +157,14 @@
   };
 
   grid.addEventListener('click', e => {
-    const btn = e.target.closest('.add');
+    const btn = e.target.closest('.plus');
     if (!btn) return;
     const found = cart.find(it => it.id === btn.dataset.id && it.size === 'Regular');
     if (found) found.qty++; else cart.push({ id: btn.dataset.id, size: 'Regular', qty: 1 });
     renderCart();
-    btn.textContent = t('js.added');
+    btn.textContent = '✓';
     btn.classList.add('done');
-    setTimeout(() => { btn.textContent = t('js.add'); btn.classList.remove('done'); }, 1200);
+    setTimeout(() => { btn.textContent = '+'; btn.classList.remove('done'); }, 1200);
   });
 
   cartEl.addEventListener('click', e => {
@@ -175,7 +187,7 @@
     $('#nameErr').hidden = !!name;
     if (!name) { $('#name').focus(); return; }
 
-    const lines = cart.map(it => `- ${it.qty} x ${flavourText(byId(it.id)).name} (${t('js.' + it.size)}) ${money(PRICES[it.size] * it.qty)}`);
+    const lines = cart.map(it => '- ' + itemLine(byId(it.id), it.size, it.qty));
     const how = $('#how');
     message = [
       t('js.hello').replace('{name}', name),
@@ -185,7 +197,7 @@
     ].filter(Boolean).join('\n\n');
 
     $('#preview').textContent = message;
-    $('#waLink').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+    $('#waLink').href = waUrl(message);
     $('#ready').hidden = false;
   });
 
