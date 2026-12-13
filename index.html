@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pop Ice Shop</title>
+<meta name="claude:search" content="A one-page website for a pop ice shop in Timor-Leste, with a menu of flavours, the shop's story, reasons to buy, and an order form that prepares a WhatsApp message. Bright pink and mango colours with drawn cups of blended ice drinks. Also a landing page, drink shop menu, or small business site.">
+<meta name="description" content="Pop Ice Shop sells blended pop ice drinks in Timor-Leste. See the flavours and order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Shared drawings. Cups take their colours from --a (bottom), --b (top) and --c (drizzle). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="cupClip"><path d="M22 62 L98 62 L88 172 Q87 178 80 178 L40 178 Q33 178 32 172 Z"/></clipPath>
+    <symbol id="cup" viewBox="0 0 120 190">
+      <rect x="66" y="0" width="9" height="70" rx="4" transform="rotate(12 70 35)" fill="var(--straw,#2a0f2b)"/>
+      <g clip-path="url(#cupClip)">
+        <rect x="0" y="62" width="120" height="120" fill="var(--a)"/>
+        <path d="M0 112 Q30 100 60 112 T120 110 V62 H0 Z" fill="var(--b)"/>
+        <path d="M30 62 q6 22 0 40 M52 62 q8 30 2 56 M76 62 q6 20 -2 46" stroke="var(--c)" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <g fill="#fff" opacity=".55"><circle cx="40" cy="135" r="3"/><circle cx="70" cy="150" r="2.5"/><circle cx="58" cy="128" r="2"/><circle cx="82" cy="126" r="2.5"/><circle cx="46" cy="160" r="2"/></g>
+        <rect x="28" y="62" width="10" height="120" fill="#fff" opacity=".22"/>
+      </g>
+      <path d="M22 62 L98 62 L88 172 Q87 178 80 178 L40 178 Q33 178 32 172 Z" fill="none" stroke="var(--rim,#2a0f2b)" stroke-width="3"/>
+      <path d="M16 62 Q60 18 104 62 Z" fill="#fff" opacity=".6" stroke="var(--rim,#2a0f2b)" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="12" y="58" width="96" height="9" rx="4.5" fill="var(--rim,#2a0f2b)"/>
+    </symbol>
+    <symbol id="logo" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="20" fill="#ffb81c"/>
+      <rect x="21" y="4" width="4" height="16" rx="2" transform="rotate(14 23 12)" fill="#2a0f2b"/>
+      <path d="M10 16 L30 16 L27 33 Q26.6 35 24.5 35 L15.5 35 Q13.4 35 13 33 Z" fill="#e01e67"/>
+      <rect x="8.5" y="14" width="23" height="4" rx="2" fill="#2a0f2b"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 1. Navbar / header -->
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Pop Ice Shop, home">
+      <svg width="40" height="40" aria-hidden="true"><use href="#logo"/></svg>
+      <span>Pop Ice Shop</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="#about">Our story</a>
+      <a href="#flavours">Flavours</a>
+      <a href="#why">Why us</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-main nav-cta" href="#contact">Order now</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 2. Hero -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="kicker">Made in Dili, Timor-Leste</p>
+      <h1>Cold pop ice, blended to order</h1>
+      <p class="lead">Fruit, chocolate and coffee flavours, crushed ice and your choice of toppings. Pick a flavour, send us a message and collect it cold.</p>
+      <div class="actions">
+        <a class="btn btn-light" href="#flavours">See the flavours</a>
+        <a class="btn btn-ghost" href="#contact">Order on WhatsApp</a>
+      </div>
+      <ul class="facts">
+        <li><b>12</b> flavours</li>
+        <li><b>From $1.00</b> a cup</li>
+        <li><b>Open daily</b> 9:00 to 21:00</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun"></div>
+      <svg class="cup c1" viewBox="0 0 120 190"><use href="#cup" style="--a:#7a3b1d;--b:#a0582c;--c:#3b1a0b"/></svg>
+      <svg class="cup c2" viewBox="0 0 120 190"><use href="#cup" style="--a:#ff4f8b;--b:#ffc0d3;--c:#c4124f"/></svg>
+      <svg class="cup c3" viewBox="0 0 120 190"><use href="#cup" style="--a:#ff9f1c;--b:#ffd166;--c:#e85d04"/></svg>
+      <span class="ice i1"></span><span class="ice i2"></span><span class="ice i3"></span><span class="ice i4"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 3. About / our story -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2>Our story</h2>
+      <p>Pop Ice Shop started as a small stall selling blended ice drinks to students and workers on hot afternoons in Dili. People kept coming back for the same few flavours, then asked for more.</p>
+      <p>Today we blend every cup when you order it. We use milk, fresh fruit when it is in season, and shaved ice made on the day. Nothing sits in a jug waiting.</p>
+      <p class="note">Sample copy. Replace it with your own story.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="num">1</span><div><h3>Choose</h3><p>Pick a flavour and a size: regular or large.</p></div></li>
+      <li><span class="num">2</span><div><h3>Blend</h3><p>We blend it with milk and crushed ice while you wait.</p></div></li>
+      <li><span class="num">3</span><div><h3>Top</h3><p>Add chocolate rice, jelly, condensed milk or cheese.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. Collection / products -->
+<section class="flavours" id="flavours">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pop ice flavours</h2>
+      <p>Regular $1.00. Large $1.50. Each topping $0.25.</p>
+    </div>
+    <div class="filters" role="tablist" aria-label="Filter flavours">
+      <button class="chip" role="tab" aria-selected="true" data-f="all">All</button>
+      <button class="chip" role="tab" aria-selected="false" data-f="fruit">Fruit</button>
+      <button class="chip" role="tab" aria-selected="false" data-f="creamy">Creamy</button>
+      <button class="chip" role="tab" aria-selected="false" data-f="choc">Chocolate and coffee</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Sample menu and prices. Edit the list at the top of script.js.</p>
+  </div>
+</section>
+
+<!-- 5. Why choose us -->
+<section class="why" id="why">
+  <div class="wrap">
+    <h2>Why people choose us</h2>
+    <div class="why-grid">
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>
+        <h3>Blended when you order</h3>
+        <p>Every cup is made fresh. No pre-mixed jugs.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-3-7-6.5-7-10a7 7 0 0 1 14 0c0 3.5-3 7-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+        <h3>Local and close</h3>
+        <p>Run by people from Timor-Leste. Fruit comes from local markets when in season.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg>
+        <h3>Prices in plain dollars</h3>
+        <p>A regular cup is $1.00. You see the full price before you order.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+        <h3>Ready in minutes</h3>
+        <p>Message ahead and your order is waiting when you arrive.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Contact / call to action -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <h2>Order or say hello</h2>
+      <p>Add flavours from the menu, fill in your name and we will prepare a WhatsApp message for you to send.</p>
+      <dl>
+        <dt>WhatsApp</dt><dd id="phoneText">+670 7700 0000</dd>
+        <dt>Shop</dt><dd>Rua de Colmera, Dili, Timor-Leste</dd>
+        <dt>Hours</dt><dd>Every day, 9:00 to 21:00</dd>
+        <dt>Email</dt><dd>hello@popiceshop.tl</dd>
+      </dl>
+      <p class="note">Sample contact details. Change them here and in script.js.</p>
+    </div>
+
+    <form class="order" id="orderForm" novalidate>
+      <h3>Your order</h3>
+      <ul class="cart" id="cart"></ul>
+      <p class="cart-empty" id="cartEmpty">No flavours yet. Tap "Add" on any flavour above.</p>
+      <p class="total" id="total"></p>
+
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <p class="err" id="nameErr" hidden>Please enter your name.</p>
+
+      <label for="how">Pickup or delivery</label>
+      <select id="how" name="how">
+        <option>Pickup at the shop</option>
+        <option>Delivery in Dili</option>
+      </select>
+
+      <label for="msg">Note (optional)</label>
+      <textarea id="msg" name="msg" rows="3" placeholder="Less sugar, extra ice, delivery address"></textarea>
+
+      <button class="btn btn-main" type="submit">Prepare my order</button>
+
+      <div class="ready" id="ready" hidden>
+        <p>Your message is ready.</p>
+        <pre id="preview"></pre>
+        <div class="actions">
+          <a class="btn btn-main" id="waLink" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button class="btn btn-ghost-dark" type="button" id="copyBtn">Copy message</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- 7. Footer -->
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#home">
+        <svg width="40" height="40" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Pop Ice Shop</span>
+      </a>
+      <p>Blended pop ice drinks from Dili, Timor-Leste.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h4>Pages</h4>
+      <a href="#about">Our story</a>
+      <a href="#flavours">Flavours</a>
+      <a href="#why">Why us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div>
+      <h4>Visit</h4>
+      <p>Rua de Colmera, Dili<br>Every day, 9:00 to 21:00</p>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© <span id="year">2026</span> Pop Ice Shop. All rights reserved.</p>
+    <a href="#home">Back to top</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

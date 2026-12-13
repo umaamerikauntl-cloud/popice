@@ -1,1 +1,20 @@
-# popice
+# Pop Ice Shop
+
+One-page website for Pop Ice Shop, which sells pop ice drinks in Timor-Leste. Plain HTML, CSS and JavaScript with no build step.
+
+## Files
+
+- `index.html`: page structure (header, hero, our story, flavours, why us, contact, footer)
+- `styles.css`: layout, colours and responsive rules, with light and dark themes
+- `script.js`: mobile menu, flavour filters, order box and WhatsApp message
+
+## Run it
+
+Open `index.html` in a browser.
+
+## Edit content
+
+- Menu, prices and WhatsApp number: the top of `script.js`
+- Story, address, hours and email: `index.html`
+
+The story, menu, prices and contact details are sample content.
