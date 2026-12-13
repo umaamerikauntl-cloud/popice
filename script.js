@@ -28,6 +28,27 @@
   document.documentElement.classList.add('js');
   $('#year').textContent = new Date().getFullYear();
 
+  // ---- Light and night mode ----
+  const root = document.documentElement;
+  const themeBtn = $('#themeBtn');
+  const sysDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches;
+  const paintThemeBtn = () => {
+    const dark = isDark();
+    themeBtn.classList.toggle('is-dark', dark);
+    const label = dark ? 'Switch to light mode' : 'Switch to night mode';
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.title = label;
+  };
+  themeBtn.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('popice-theme', next); } catch {}
+    paintThemeBtn();
+  });
+  sysDark.addEventListener('change', paintThemeBtn);
+  paintThemeBtn();
+
   // ---- 1. Header: sticky shadow and mobile menu ----
   const header = $('#top');
   const nav = $('#nav');

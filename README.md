@@ -6,7 +6,7 @@ One-page website for Pop Ice Shop, which sells pop ice drinks in Timor-Leste. Pl
 
 - `index.html`: page structure (header, hero, our story, flavours, why us, contact, footer)
 - `styles.css`: layout, colours and responsive rules, with light and dark themes
-- `script.js`: mobile menu, flavour filters, order box and WhatsApp message
+- `script.js`: light and night mode switch, mobile menu, flavour filters, order box and WhatsApp message
 
 ## Run it
 
