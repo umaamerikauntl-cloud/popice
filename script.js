@@ -28,18 +28,35 @@
   document.documentElement.classList.add('js');
   $('#year').textContent = new Date().getFullYear();
 
-  // ---- Light and night mode ----
+  // ---- Language: Tetun, Bahasa Indonesia, English ----
+  const I18N = window.I18N || { en: {} };
+  let lang = 'en';
+  try { const saved = localStorage.getItem('popice-lang'); if (I18N[saved]) lang = saved; } catch {}
+  const t = key => (I18N[lang] && I18N[lang][key]) ?? (I18N.en && I18N.en[key]) ?? key;
+  const flavourText = f => {
+    const v = (I18N[lang] && I18N[lang]['fl.' + f.id]) || '';
+    const [name, text] = v.split('|');
+    return { name: name || f.name, text: text || f.text };
+  };
+
   const root = document.documentElement;
+  const header = $('#top');
+  const nav = $('#nav');
+  const menuBtn = $('#menuBtn');
   const themeBtn = $('#themeBtn');
+  const grid = $('#grid');
+  const cartEl = $('#cart');
+
+  // ---- Light and night mode ----
   const sysDark = window.matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches;
   const paintThemeBtn = () => {
     const dark = isDark();
     themeBtn.classList.toggle('is-dark', dark);
-    const label = dark ? 'Switch to light mode' : 'Switch to night mode';
+    const label = t(dark ? 'js.toLight' : 'js.toNight');
     themeBtn.setAttribute('aria-label', label);
     themeBtn.title = label;
-    $('#themeTxt').textContent = dark ? 'Light' : 'Night';
+    $('#themeTxt').textContent = t(dark ? 'js.light' : 'js.night');
   };
   themeBtn.addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';
@@ -48,12 +65,8 @@
     paintThemeBtn();
   });
   sysDark.addEventListener('change', paintThemeBtn);
-  paintThemeBtn();
 
   // ---- 1. Header: sticky shadow and mobile menu ----
-  const header = $('#top');
-  const nav = $('#nav');
-  const menuBtn = $('#menuBtn');
   const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -61,7 +74,7 @@
   const setMenu = open => {
     nav.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open);
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuBtn.setAttribute('aria-label', t(open ? 'js.closeMenu' : 'js.openMenu'));
   };
   menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   $$('a', nav).forEach(a => a.addEventListener('click', () => setMenu(false)));
@@ -78,51 +91,56 @@
   $$('main section[id]').forEach(s => spy.observe(s));
 
   // ---- 4. Flavour cards and filters ----
-  const grid = $('#grid');
-  const card = f => `
-    <article class="card reveal" data-type="${f.type}">
+  let filter = 'all';
+  const card = f => {
+    const { name, text } = flavourText(f);
+    return `
+    <article class="card reveal in" data-type="${f.type}"${filter !== 'all' && f.type !== filter ? ' hidden' : ''}>
       <div class="well" style="background:${f.well}">
-        ${f.tag ? `<span class="tag">${esc(f.tag)}</span>` : ''}
+        ${f.tag ? `<span class="tag">${esc(t('tag.' + f.tag))}</span>` : ''}
         <svg viewBox="0 0 120 190" aria-hidden="true"><use href="#cup" style="--a:${f.a};--b:${f.b};--c:${f.c}"/></svg>
       </div>
       <div class="card-body">
-        <h3>${esc(f.name)}</h3>
-        <p>${esc(f.text)}</p>
+        <h3>${esc(name)}</h3>
+        <p>${esc(text)}</p>
         <div class="card-foot">
           <span class="price">${money(PRICES.Regular)}</span>
-          <button class="add" type="button" data-id="${f.id}" aria-label="Add ${esc(f.name)} to order">Add</button>
+          <button class="add" type="button" data-id="${f.id}" aria-label="${esc(t('js.add') + ': ' + name)}">${esc(t('js.add'))}</button>
         </div>
       </div>
     </article>`;
-  grid.innerHTML = FLAVOURS.map(card).join('');
+  };
+  const renderCards = () => { grid.innerHTML = FLAVOURS.map(card).join(''); };
 
   $$('.chip').forEach(chip => chip.addEventListener('click', () => {
     $$('.chip').forEach(c => c.setAttribute('aria-selected', c === chip));
-    const f = chip.dataset.f;
-    $$('.card', grid).forEach(c => { c.hidden = f !== 'all' && c.dataset.type !== f; });
+    filter = chip.dataset.f;
+    $$('.card', grid).forEach(c => { c.hidden = filter !== 'all' && c.dataset.type !== filter; });
   }));
 
   // ---- 6. Order builder ----
   const cart = []; // { id, size, qty }
-  const cartEl = $('#cart');
   const byId = id => FLAVOURS.find(f => f.id === id);
+  const sumCart = () => cart.reduce((n, it) => n + PRICES[it.size] * it.qty, 0);
 
   const renderCart = () => {
-    cartEl.innerHTML = cart.map((item, i) => `
+    cartEl.innerHTML = cart.map((item, i) => {
+      const name = flavourText(byId(item.id)).name;
+      return `
       <li>
-        <span class="name">${esc(byId(item.id).name)}</span>
-        <select data-i="${i}" aria-label="Size for ${esc(byId(item.id).name)}">
-          ${Object.keys(PRICES).map(s => `<option${s === item.size ? ' selected' : ''}>${s}</option>`).join('')}
+        <span class="name">${esc(name)}</span>
+        <select data-i="${i}" aria-label="${esc(t('js.size') + ': ' + name)}">
+          ${Object.keys(PRICES).map(s => `<option value="${s}"${s === item.size ? ' selected' : ''}>${esc(t('js.' + s))}</option>`).join('')}
         </select>
         <span class="qty">
-          <button type="button" data-i="${i}" data-d="-1" aria-label="One less">−</button>
+          <button type="button" data-i="${i}" data-d="-1" aria-label="${esc(t('js.less'))}">−</button>
           <span>${item.qty}</span>
-          <button type="button" data-i="${i}" data-d="1" aria-label="One more">+</button>
+          <button type="button" data-i="${i}" data-d="1" aria-label="${esc(t('js.more'))}">+</button>
         </span>
-      </li>`).join('');
+      </li>`;
+    }).join('');
     $('#cartEmpty').hidden = cart.length > 0;
-    const sum = cart.reduce((t, it) => t + PRICES[it.size] * it.qty, 0);
-    $('#total').textContent = cart.length ? 'Total ' + money(sum) : '';
+    $('#total').textContent = cart.length ? t('js.total') + ' ' + money(sumCart()) : '';
     $('#ready').hidden = true;
   };
 
@@ -132,9 +150,9 @@
     const found = cart.find(it => it.id === btn.dataset.id && it.size === 'Regular');
     if (found) found.qty++; else cart.push({ id: btn.dataset.id, size: 'Regular', qty: 1 });
     renderCart();
-    btn.textContent = 'Added';
+    btn.textContent = t('js.added');
     btn.classList.add('done');
-    setTimeout(() => { btn.textContent = 'Add'; btn.classList.remove('done'); }, 1200);
+    setTimeout(() => { btn.textContent = t('js.add'); btn.classList.remove('done'); }, 1200);
   });
 
   cartEl.addEventListener('click', e => {
@@ -157,12 +175,12 @@
     $('#nameErr').hidden = !!name;
     if (!name) { $('#name').focus(); return; }
 
-    const lines = cart.map(it => `- ${it.qty} x ${byId(it.id).name} (${it.size}) ${money(PRICES[it.size] * it.qty)}`);
-    const sum = cart.reduce((t, it) => t + PRICES[it.size] * it.qty, 0);
+    const lines = cart.map(it => `- ${it.qty} x ${flavourText(byId(it.id)).name} (${t('js.' + it.size)}) ${money(PRICES[it.size] * it.qty)}`);
+    const how = $('#how');
     message = [
-      `Hello Pop Ice Shop, this is ${name}.`,
-      cart.length ? `I would like to order:\n${lines.join('\n')}\nTotal ${money(sum)}` : 'I have a question.',
-      $('#how').value + '.',
+      t('js.hello').replace('{name}', name),
+      cart.length ? `${t('js.want')}\n${lines.join('\n')}\n${t('js.total')} ${money(sumCart())}` : t('js.question'),
+      how.options[how.selectedIndex].text + '.',
       $('#msg').value.trim(),
     ].filter(Boolean).join('\n\n');
 
@@ -172,17 +190,32 @@
   });
 
   $('#copyBtn').addEventListener('click', async e => {
-    try { await navigator.clipboard.writeText(message); e.target.textContent = 'Copied'; }
-    catch { e.target.textContent = 'Select the text above to copy'; }
-    setTimeout(() => { e.target.textContent = 'Copy message'; }, 2000);
+    try { await navigator.clipboard.writeText(message); e.target.textContent = t('js.copied'); }
+    catch { e.target.textContent = t('js.copyFail'); }
+    setTimeout(() => { e.target.textContent = t('f.copy'); }, 2000);
   });
 
-  renderCart();
+  // ---- Apply a language to the whole page ----
+  const setLang = next => {
+    lang = I18N[next] ? next : 'en';
+    root.lang = lang === 'tet' ? 'tet' : lang;
+    try { localStorage.setItem('popice-lang', lang); } catch {}
+    // Text comes from i18n.js, which is part of the site, so innerHTML is safe here (some entries use <b> or <br>).
+    $$('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+    $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+    $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    renderCards();
+    renderCart();
+    paintThemeBtn();
+    setMenu(nav.classList.contains('open'));
+  };
+  $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  setLang(lang);
 
   // ---- Reveal sections as they scroll in ----
   $$('.about-grid > *, .sec-head, .why article, .contact-grid > *').forEach(el => el.classList.add('reveal'));
   const reveal = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); reveal.unobserve(en.target); } });
   }, { threshold: 0.12 });
-  $$('.reveal').forEach(el => reveal.observe(el));
+  $$('.reveal:not(.in)').forEach(el => reveal.observe(el));
 }
